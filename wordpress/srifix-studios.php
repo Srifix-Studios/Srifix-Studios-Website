@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Srifix Studios
  * Description: Serves the bundled studio website at /, /about, /services and /get-started. Deactivate to restore the WordPress views.
- * Version: 1.0.0
+ * Version: 1.0.1
  * Requires PHP: 7.4
  * Update URI: false
  */
