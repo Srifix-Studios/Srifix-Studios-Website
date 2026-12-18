@@ -1,0 +1,41 @@
+name: Publish WordPress assets
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: wordpress-assets
+  cancel-in-progress: true
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm run build && python3 wordpress/package.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: static
+          path: wordpress.json
+  publish:
+    needs: build
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: static
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(gh api repos/$GITHUB_REPOSITORY/commits/main --jq .sha)" = "$GITHUB_SHA"
+          gh release create "wp-$GITHUB_SHA-$GITHUB_RUN_ATTEMPT" wordpress.json --target "$GITHUB_SHA" --latest=false --title "WordPress $GITHUB_SHA"
