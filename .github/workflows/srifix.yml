@@ -23,7 +23,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: static
-          path: wordpress.json
+          path: srifix-studios.zip
   publish:
     needs: build
     permissions:
@@ -38,4 +38,4 @@ jobs:
         run: |
           set -eu
           test "$(gh api repos/$GITHUB_REPOSITORY/commits/main --jq .sha)" = "$GITHUB_SHA"
-          gh release create "wp-$GITHUB_SHA-$GITHUB_RUN_ATTEMPT" wordpress.json --target "$GITHUB_SHA" --latest=false --title "WordPress $GITHUB_SHA"
+          gh release create "wp-$GITHUB_SHA-$GITHUB_RUN_ATTEMPT" srifix-studios.zip --target "$GITHUB_SHA" --latest=false --title "WordPress $GITHUB_SHA"
