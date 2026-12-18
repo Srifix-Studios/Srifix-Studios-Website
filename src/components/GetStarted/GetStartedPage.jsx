@@ -234,26 +234,26 @@ export default function GetStartedPage({ onBack, preselectedService = null }) {
       meetingDate: formData.meetingDate,
       timeWindow: selectedTimeWindowLabel,
       notes: formData.notes ? formData.notes.trim() : 'None provided',
-      _subject: `New Discovery Booking — Srifix Studios: ${trimmedName}`,
-      _template: 'table',
-      _captcha: 'false',
     }
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${MEETING_RECIPIENT}`, {
+      const response = await fetch('https://api.web3forms.com/submit', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           'Accept': 'application/json',
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          access_key: 'dc44d451-f735-4206-8f58-0d8da4ccada6',
+          subject: 'New meeting request from Srifix Studios',
+          ...payload,
+        }),
         signal: AbortSignal.timeout(20000),
       })
 
       const data = await response.json()
-      const accepted = data?.success === true || data?.success === 'true'
-      if (!response.ok || !accepted || /activat/i.test(data?.message || '')) {
-        throw new Error('FormSubmit did not confirm submission')
+      if (!response.ok || data?.success !== true) {
+        throw new Error('Web3Forms rejected the meeting request')
       }
     } catch {
       setSubmitError(`We couldn't confirm your request. Please try again or email ${MEETING_RECIPIENT} directly.`)
