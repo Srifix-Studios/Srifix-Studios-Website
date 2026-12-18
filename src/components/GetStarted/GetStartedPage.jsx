@@ -13,6 +13,7 @@ import Footer from '../Footer'
 import Navbar from '../Navbar/Navbar'
 import '../../styles/get-started.css'
 
+const MEETING_RECIPIENT = 'srifixstudios@gmail.com'
 const DEFAULT_ADMIN_EMAIL = 'info@srifix.srifixstudios.com'
 const DEFAULT_ADMIN_PHONE = '+91 9625038790'
 const DEFAULT_ADMIN_WA = '9625038790'
@@ -239,7 +240,7 @@ export default function GetStartedPage({ onBack, preselectedService = null }) {
     }
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
+      const response = await fetch(`https://formsubmit.co/ajax/${MEETING_RECIPIENT}`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -255,7 +256,7 @@ export default function GetStartedPage({ onBack, preselectedService = null }) {
         throw new Error('FormSubmit did not confirm submission')
       }
     } catch {
-      setSubmitError(`We couldn't confirm your request. Please try again or email ${ADMIN_EMAIL} directly.`)
+      setSubmitError(`We couldn't confirm your request. Please try again or email ${MEETING_RECIPIENT} directly.`)
       return
     } finally {
       setIsSubmitting(false)
