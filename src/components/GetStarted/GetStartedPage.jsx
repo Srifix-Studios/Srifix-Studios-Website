@@ -110,7 +110,6 @@ export default function GetStartedPage({ onBack, preselectedService = null }) {
 
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [isSubmitted, setIsSubmitted] = useState(false)
-  const [emailStatus, setEmailStatus] = useState('idle')
   const [validationError, setValidationError] = useState(null)
   const [submitError, setSubmitError] = useState(null)
   const [minDateString, setMinDateString] = useState('')
@@ -223,13 +222,6 @@ export default function GetStartedPage({ onBack, preselectedService = null }) {
       return
     }
 
-    const waUrl = getWhatsAppUrl()
-    try {
-      window.open(waUrl, '_blank', 'noopener,noreferrer')
-    } catch (waErr) {
-      console.warn('Could not auto-open WhatsApp tab:', waErr)
-    }
-
     setIsSubmitting(true)
 
     const payload = {
@@ -246,8 +238,6 @@ export default function GetStartedPage({ onBack, preselectedService = null }) {
       _captcha: 'false',
     }
 
-    saveLeadToLocalStorage(payload)
-
     try {
       const response = await fetch(`https://formsubmit.co/ajax/${ADMIN_EMAIL}`, {
         method: 'POST',
@@ -256,35 +246,22 @@ export default function GetStartedPage({ onBack, preselectedService = null }) {
           'Accept': 'application/json',
         },
         body: JSON.stringify(payload),
+        signal: AbortSignal.timeout(20000),
       })
 
-      let data = null
-      try {
-        data = await response.json()
-      } catch (jsonErr) {
+      const data = await response.json()
+      const accepted = data?.success === true || data?.success === 'true'
+      if (!response.ok || !accepted || /activat/i.test(data?.message || '')) {
+        throw new Error('FormSubmit did not confirm submission')
       }
-
-      if (response.ok && data) {
-        if (data.success === 'true' || data.success === true) {
-          setEmailStatus('delivered')
-        } else if (
-          data.message &&
-          typeof data.message === 'string' &&
-          data.message.toLowerCase().includes('activate')
-        ) {
-          setEmailStatus('activation_pending')
-        } else {
-          setEmailStatus('failed')
-        }
-      } else {
-        setEmailStatus('failed')
-      }
-    } catch (networkErr) {
-      console.error('Email notification network error:', networkErr)
-      setEmailStatus('failed')
+    } catch {
+      setSubmitError(`We couldn't confirm your request. Please try again or email ${ADMIN_EMAIL} directly.`)
+      return
+    } finally {
+      setIsSubmitting(false)
     }
 
-    setIsSubmitting(false)
+    saveLeadToLocalStorage(payload)
     setIsSubmitted(true)
 
     if (window.lenis) window.lenis.scrollTo(0, { duration: 0.8 })
@@ -539,10 +516,10 @@ export default function GetStartedPage({ onBack, preselectedService = null }) {
                 />
               </div>
 
-              {validationError && (
+              {(validationError || submitError) && (
                 <div className="gs-error-banner" role="alert">
                   <AlertCircle size={16} />
-                  <span>{validationError}</span>
+                  <span>{validationError || submitError}</span>
                 </div>
               )}
 
@@ -559,7 +536,7 @@ export default function GetStartedPage({ onBack, preselectedService = null }) {
                     </>
                   ) : (
                     <>
-                      <span>Confirm &amp; Schedule Meeting</span>
+                      <span>Send Meeting Request</span>
                       <ArrowUpRight size={17} />
                     </>
                   )}
@@ -577,11 +554,11 @@ export default function GetStartedPage({ onBack, preselectedService = null }) {
               </div>
 
               <h2 className="gs-success-heading">
-                Meeting Request Confirmed
+                Meeting Request Submitted
               </h2>
 
               <p className="gs-success-desc">
-                Thank you, <strong style={{ color: '#FFFFFF' }}>{formData.fullName || 'Partner'}</strong>. We have received your brief and tentatively reserved your discovery session for{' '}
+                Thank you, <strong style={{ color: '#FFFFFF' }}>{formData.fullName || 'Partner'}</strong>. Your brief was submitted with a preferred meeting time of{' '}
                 <span className="gs-success-date-highlight">{formData.meetingDate}</span> ({selectedTimeWindowLabel}).
               </p>
 
