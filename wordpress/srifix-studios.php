@@ -17,7 +17,7 @@ add_action('template_redirect', static function () {
     }
 
     $path = wp_parse_url(wp_unslash($_SERVER['REQUEST_URI']), PHP_URL_PATH);
-    if (!in_array($path, ['/', '/about', '/about/', '/services', '/services/', '/get-started', '/get-started/'], true)) {
+    if (!in_array($path, ['/', '/about', '/about/', '/services', '/services/', '/work', '/work/', '/blog', '/blog/', '/careers', '/careers/', '/get-started', '/get-started/'], true)) {
         return;
     }
 
