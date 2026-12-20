@@ -175,39 +175,39 @@ const VALUES_ORANGE = [
 const TEAM_MEMBERS = [
   {
     num: '01',
-    name: 'John Doe',
-    role: 'Founder & Creative Director',
-    dept: 'DESIGN & DIRECTION',
-    bio: 'Directing brand architecture, spatial typography, and high-impact digital experiences across web and spatial mediums.',
-    avatar: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=600&q=80',
-    tags: ['Brand Architecture', 'Spatial Systems', 'Creative Direction'],
+    name: 'Ritesh Kumar Shrivastav',
+    role: 'Founder & Director Creator',
+    dept: 'FOUNDER & DIRECTION',
+    bio: 'Directing creative vision, brand architecture, and high-impact digital experiences across web and visual mediums.',
+    avatar: '/figma/about/team-ritesh.jpg',
+    tags: ['Creative Direction', 'Brand Architecture', 'Studio Leadership'],
   },
   {
     num: '02',
-    name: 'Yogesh Srivastava',
-    role: 'Co-Founder & Tech Lead',
-    dept: 'ENGINEERING & ARCHITECTURE',
-    bio: 'Architecting resilient full-stack systems, interactive 3D WebGL physics, and performance-first web infrastructure.',
-    avatar: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=600&q=80',
-    tags: ['Full-Stack', 'Interactive WebGL', 'Cloud Architecture'],
+    name: 'Anish Suvarna',
+    role: 'Founder Office Manager',
+    dept: 'OPERATIONS & MANAGEMENT',
+    bio: 'Coordinating studio operations, client delivery workflows, and executive execution across cross-functional teams.',
+    avatar: '/figma/about/team-anish.jpg',
+    tags: ['Operations', 'Client Delivery', 'Studio Management'],
   },
   {
     num: '03',
-    name: 'Elena Rostova',
-    role: 'Lead 3D & Motion Designer',
-    dept: 'VISUAL ARTS & 3D',
-    bio: 'Crafting real-time 3D spatial simulations, kinetic brand motion, and tactile interactive micro-physics.',
-    avatar: 'https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=600&q=80',
-    tags: ['3D Experiences', 'Spline & Blender', 'Motion Physics'],
+    name: 'Shrutikirti Mishra',
+    role: 'Web Development',
+    dept: 'ENGINEERING & WEB',
+    bio: 'Building responsive, high-performance web applications, interactive UI systems, and clean frontend architecture.',
+    avatar: '/figma/about/team-bhawna.jpg',
+    tags: ['Web Development', 'Frontend Systems', 'Responsive UI'],
   },
   {
     num: '04',
-    name: 'Marcus Chen',
-    role: 'Head of Growth & Performance',
-    dept: 'DIGITAL STRATEGY',
-    bio: 'Scaling conversion funnels and commercial momentum through rigorous telemetry, data audits, and performance marketing.',
-    avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80',
-    tags: ['Growth Marketing', 'Conversion Strategy', 'Performance Ads'],
+    name: 'Bhawna',
+    role: 'Human Resources Department',
+    dept: 'PEOPLE & CULTURE',
+    bio: 'Leading talent acquisition, team onboarding, and a collaborative studio culture built for creative growth.',
+    avatar: '/figma/about/team-shrutikirti.jpg',
+    tags: ['Human Resources', 'Talent & Hiring', 'Team Culture'],
   },
 ]
 
@@ -902,7 +902,7 @@ export default function AboutPage({ onNavigate, onOpenContact }) {
               contribute, and grow. Opportunities can span Design, Development, Marketing, HR,
               Business Development, Video, UI/UX, and Content.
             </p>
-            <button className="about-careers__btn" onClick={onOpenContact}>
+            <button className="about-careers__btn" onClick={() => handleNav('/careers')}>
               <span>Explore Opportunities</span>
               <span className="about-hero__cta-arrow">↗</span>
             </button>

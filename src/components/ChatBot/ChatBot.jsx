@@ -35,12 +35,14 @@ const WHATSAPP_NUMBER = '+91 9625038790'
 const WHATSAPP_URL = 'https://wa.me/919625038790?text=Hi%20Srifix%20Studios%2C%20I%20would%20like%20to%20discuss%20a%20project'
 const STUDIO_EMAIL = import.meta.env.VITE_ADMIN_EMAIL || 'info@srifix.srifixstudios.com'
 
+const HR_EMAIL = import.meta.env.VITE_HR_EMAIL || 'hr@srifix.srifixstudios.com'
+
 const SUGGESTIONS = [
   'Connect on WhatsApp',
+  'UI/UX Design cost & details',
   'What services do you offer?',
-  'How much does a project cost?',
-  'How does your 4-step process work?',
-  'What tech stack do you use?',
+  'How much does a website cost?',
+  'Careers & Resume Upload',
   'How do we get started?',
 ]
 
@@ -60,7 +62,8 @@ const INITIAL_MESSAGES = [
   }
 ]
 
-export default function ChatBot() {
+export default function ChatBot({ onNavigate }) {
+  const [isReady, setIsReady] = useState(false)
   const [isOpen, setIsOpen] = useState(false)
   const [messages, setMessages] = useState(INITIAL_MESSAGES)
   const [inputValue, setInputValue] = useState('')
@@ -72,13 +75,33 @@ export default function ChatBot() {
   const inputRef = useRef(null)
 
   useEffect(() => {
-    const timer = setTimeout(() => {
-      setShowTooltip(false)
-    }, 8000)
-    const handleOpen = () => setIsOpen(true)
+    let readyTimer = 0
+    let tooltipTimer = 0
+
+    const revealLauncher = () => {
+      readyTimer = window.setTimeout(() => {
+        setIsReady(true)
+        tooltipTimer = window.setTimeout(() => {
+          setShowTooltip(false)
+        }, 7000)
+      }, 1500)
+    }
+
+    if (document.readyState === 'complete') {
+      revealLauncher()
+    } else {
+      window.addEventListener('load', revealLauncher, { once: true })
+    }
+
+    const handleOpen = () => {
+      setIsReady(true)
+      setIsOpen(true)
+    }
     window.addEventListener('open-chatbot', handleOpen)
     return () => {
-      clearTimeout(timer)
+      window.removeEventListener('load', revealLauncher)
+      window.clearTimeout(readyTimer)
+      window.clearTimeout(tooltipTimer)
       window.removeEventListener('open-chatbot', handleOpen)
     }
   }, [])
@@ -110,6 +133,11 @@ export default function ChatBot() {
   }
 
   const handleActionClick = (action) => {
+    if (action.path) {
+      setIsOpen(false)
+      if (onNavigate) onNavigate(action.path)
+      return
+    }
     if (action.sectionId === '#contact' || action.sectionId === '#get-started') {
       setIsOpen(false)
       window.dispatchEvent(
@@ -117,9 +145,12 @@ export default function ChatBot() {
           detail: { service: action.service || null }
         })
       )
-      window.location.hash = '#get-started'
     } else if (action.sectionId) {
-      scrollToSection(action.sectionId)
+      if (onNavigate) {
+        onNavigate('/', action.sectionId)
+      } else {
+        scrollToSection(action.sectionId)
+      }
     } else if (action.url) {
       window.open(action.url, '_blank', 'noopener,noreferrer')
     }
@@ -127,6 +158,198 @@ export default function ChatBot() {
 
   const generateBotResponse = (userText) => {
     const query = userText.toLowerCase().trim()
+
+    // 1. Careers / Jobs / Resume
+    if (
+      query.includes('career') ||
+      query.includes('job') ||
+      query.includes('hiring') ||
+      query.includes('intern') ||
+      query.includes('resume') ||
+      query.includes('cv') ||
+      query.includes('vacancy') ||
+      query.includes('opening') ||
+      query.includes('apply')
+    ) {
+      return {
+        text: `We are actively hiring across Design, Web Engineering, 3D Motion, Performance Marketing, and HR!\n\nYou can view all open roles and upload your resume (PDF/DOCX) directly to our HR team (${HR_EMAIL}) on our Careers page.`,
+        actions: [
+          { label: 'View Open Roles & Upload Resume', path: '/careers' },
+          { label: `Email HR (${HR_EMAIL})`, url: `mailto:${HR_EMAIL}` },
+          { label: 'Chat on WhatsApp', url: WHATSAPP_URL, isWhatsApp: true },
+        ]
+      }
+    }
+
+    // 2. Specific Service: UI/UX Design
+    if (
+      query.includes('ui/ux') ||
+      query.includes('ui ux') ||
+      query.includes('uiux') ||
+      query.includes('figma') ||
+      query.includes('wireframe') ||
+      query.includes('prototype') ||
+      query.includes('app design') ||
+      query.includes('product design')
+    ) {
+      return {
+        text: "UI/UX Design at Srifix Studios:\n\n• Starting Cost: ₹25,000 (based on number of screens & complexity)\n• Timeline: Typically 2 to 3 weeks\n• What You Get:\n  - Wireframes & clickable Figma prototypes\n  - Website & mobile app UI design\n  - Complete UI flow & user journey mapping\n  - Interactive design tokens & developer-ready specs\n\nWant to discuss your screens or get an exact quote? Message us on WhatsApp or book a call!",
+        actions: [
+          { label: 'Chat on WhatsApp for Exact Quote', url: WHATSAPP_URL, isWhatsApp: true },
+          { label: 'Book UI/UX Design', sectionId: '#get-started', service: 'uiux' },
+          { label: 'View All Services', path: '/services' },
+        ]
+      }
+    }
+
+    // 3. Specific Service: Brand Identity
+    if (
+      query.includes('brand') ||
+      query.includes('logo') ||
+      query.includes('identity') ||
+      query.includes('style guide') ||
+      query.includes('typography') ||
+      query.includes('packaging') ||
+      query.includes('business card')
+    ) {
+      return {
+        text: "Brand Identity at Srifix Studios:\n\n• Starting Cost: ₹20,000\n• Timeline: Typically 2 to 3 weeks\n• What You Get:\n  - Custom logo design & vector brand assets\n  - Complete Brand Style Guide & usage rules\n  - Color palette & typography system\n  - Business cards & social media kit assets\n\nMessage us on WhatsApp for samples or a tailored quote!",
+        actions: [
+          { label: 'Chat on WhatsApp for Samples', url: WHATSAPP_URL, isWhatsApp: true },
+          { label: 'Book Brand Identity', sectionId: '#get-started', service: 'brand' },
+          { label: 'View Work Capabilities', path: '/work' },
+        ]
+      }
+    }
+
+    // 4. Specific Service: Web Development
+    if (
+      query.includes('web dev') ||
+      query.includes('web development') ||
+      query.includes('website') ||
+      query.includes('landing page') ||
+      query.includes('ecommerce') ||
+      query.includes('e-commerce')
+    ) {
+      return {
+        text: "Web Development at Srifix Studios:\n\n• Starting Cost: ₹30,000 (depends on pages, custom 3D/animations & integrations)\n• Timeline: Typically 3 to 5 weeks\n• What You Get:\n  - WordPress, Webflow, or custom React / Next.js development\n  - Mobile-first responsive layout & sub-second speed\n  - Search engine (SEO) ready structure & metadata\n  - Optional interactive GSAP & 3D WebGL motion\n\nShare your requirements on WhatsApp for an exact timeline & quote!",
+        actions: [
+          { label: 'Discuss Website on WhatsApp', url: WHATSAPP_URL, isWhatsApp: true },
+          { label: 'Book Web Development', sectionId: '#get-started', service: 'webdev' },
+          { label: 'Explore Services', path: '/services' },
+        ]
+      }
+    }
+
+    // 5. Specific Service: Digital Marketing & Performance Ads
+    if (
+      query.includes('digital marketing') ||
+      query.includes('google ads') ||
+      query.includes('meta ads') ||
+      query.includes('facebook ads') ||
+      query.includes('ppc') ||
+      query.includes('roas') ||
+      query.includes('performance marketing') ||
+      query.includes('seo')
+    ) {
+      return {
+        text: "Digital Marketing & Performance Ads:\n\n• Starting Cost: ₹20,000 / month retainer (excluding ad spend)\n• What You Get:\n  - Google Ads & Meta (Instagram/Facebook) campaign setup\n  - Conversion tracking, pixel setup & audience targeting\n  - Landing page CRO & weekly performance optimization\n\nConnect on WhatsApp to audit your funnel and plan your growth!",
+        actions: [
+          { label: 'Chat on WhatsApp', url: WHATSAPP_URL, isWhatsApp: true },
+          { label: 'Book Digital Marketing', sectionId: '#get-started', service: 'digital-marketing' },
+          { label: 'View Pricing', sectionId: '#pricing' },
+        ]
+      }
+    }
+
+    // 6. Specific Service: Social Media & Video/Reels
+    if (
+      query.includes('social media') ||
+      query.includes('reels') ||
+      query.includes('video edit') ||
+      query.includes('carousel') ||
+      query.includes('a la carte') ||
+      query.includes('creative design')
+    ) {
+      return {
+        text: "Social Media Marketing & Creative Production:\n\n• Monthly Retainer: Starting at ₹12,000 / month\n• A La Carte Deliverables: Static Posts from ₹200, Carousels from ₹900, Reels & Motion Editing from ₹1,500+\n• What You Get:\n  - Content strategy, calendar & copywriting\n  - High-retention video/reels & carousel design\n  - Consistent multi-platform brand presence\n\nMessage us on WhatsApp to pick a package or request custom deliverables!",
+        actions: [
+          { label: 'Chat on WhatsApp', url: WHATSAPP_URL, isWhatsApp: true },
+          { label: 'Book Social Media', sectionId: '#get-started', service: 'social-media' },
+          { label: 'See Full Services', path: '/services' },
+        ]
+      }
+    }
+
+    // 7. Work / Portfolio / Case Studies
+    if (
+      query.includes('work') ||
+      query.includes('portfolio') ||
+      query.includes('project') ||
+      query.includes('case stud') ||
+      query.includes('sample')
+    ) {
+      return {
+        text: "You can explore our core capabilities and studio showcases across Brand Identity, UI/UX, Web & 3D, Digital Marketing, and AI Automation on our Work page.",
+        actions: [
+          { label: 'Open Work Page', path: '/work' },
+          { label: 'Chat on WhatsApp', url: WHATSAPP_URL, isWhatsApp: true },
+          { label: 'Start a Project', sectionId: '#get-started' },
+        ]
+      }
+    }
+
+    // 8. About / Team / Founder
+    if (
+      query.includes('about') ||
+      query.includes('team') ||
+      query.includes('founder') ||
+      query.includes('ritesh') ||
+      query.includes('anish') ||
+      query.includes('shrutikirti') ||
+      query.includes('bhawna') ||
+      query.includes('who are you')
+    ) {
+      return {
+        text: "Srifix Studios is a creative digital agency led by Founder & Director Creator Ritesh Kumar Shrivastav, alongside Anish Suvarna (Founder Office Manager), Shrutikirti Mishra (Web Development), and Bhawna (Human Resources).\n\nWe bring design, engineering, 3D motion, and growth strategy under one roof.",
+        actions: [
+          { label: 'Meet the Team & Story', path: '/about' },
+          { label: 'Chat on WhatsApp', url: WHATSAPP_URL, isWhatsApp: true },
+          { label: 'Explore Careers', path: '/careers' },
+        ]
+      }
+    }
+
+    // 9. Social Media Links
+    if (
+      query.includes('instagram') ||
+      query.includes('linkedin') ||
+      query.includes('facebook') ||
+      query.includes('twitter') ||
+      query.includes('x.com') ||
+      query.includes('follow')
+    ) {
+      return {
+        text: "Follow and connect with Srifix Studios across our official channels:\n\n• Instagram: @srifix__studios\n• LinkedIn: Srifix Studios\n• Twitter / X: @srifixstudios\n• Facebook: Srifix Studios\n• WhatsApp: +91 9625038790",
+        actions: [
+          { label: 'Instagram', url: 'https://www.instagram.com/srifix__studios?lqvp=MTIzdXJwcHp4d2o5Ng==' },
+          { label: 'LinkedIn', url: 'https://www.linkedin.com/company/srifix_studios/posts/?viewAsMember=true' },
+          { label: 'Twitter / X', url: 'https://x.com/srifixstudios?s=11' },
+          { label: 'Chat on WhatsApp', url: WHATSAPP_URL, isWhatsApp: true },
+        ]
+      }
+    }
+
+    // 10. Blog / Articles
+    if (query.includes('blog') || query.includes('article') || query.includes('dispatch')) {
+      return {
+        text: "Check out our Studio Dispatch for insights on spatial web engineering, brand systems, motion micro-physics, and growth funnels.",
+        actions: [
+          { label: 'Read Studio Blog', path: '/blog' },
+          { label: 'Chat on WhatsApp', url: WHATSAPP_URL, isWhatsApp: true },
+        ]
+      }
+    }
 
     if (
       query.includes('whatsapp') ||
@@ -361,6 +584,8 @@ export default function ChatBot() {
     setIsTyping(false)
   }
 
+  if (!isReady) return null
+
   return (
     <div className="srifix-chatbot-container">
       <div className="srifix-chatbot-launcher-wrapper">
@@ -412,7 +637,14 @@ export default function ChatBot() {
       </div>
 
       {isOpen && (
-        <div className="srifix-chatbot-window" role="dialog" aria-modal="true" aria-label="Srifix Studio Assistant">
+        <div
+          className="srifix-chatbot-window"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Srifix Studio Assistant"
+          data-lenis-prevent
+          onWheel={(e) => e.stopPropagation()}
+        >
           <div className="srifix-chat-header">
             <div className="srifix-chat-header-info">
               <div className="srifix-chat-avatar">
@@ -484,7 +716,7 @@ export default function ChatBot() {
             </div>
           </a>
 
-          <div className="srifix-chat-body">
+          <div className="srifix-chat-body" data-lenis-prevent>
             {messages.map((msg) => (
               <div
                 key={msg.id}

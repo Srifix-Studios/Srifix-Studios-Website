@@ -5,7 +5,9 @@ import '../styles/cta.css'
 const quickLinks = [
   { name: 'Home', href: '/' },
   { name: 'Services', href: '/services' },
-  { name: 'Work', href: '#how-we-work' },
+  { name: 'Work', href: '/work' },
+  { name: 'Blog', href: '/blog' },
+  { name: 'Careers', href: '/careers' },
   { name: 'About', href: '/about' },
   { name: 'Why Us', href: '#why-us' },
   { name: 'Reviews', href: '#testimonials' },
@@ -14,11 +16,11 @@ const quickLinks = [
 ]
 const legalLinks = ['Terms of Service', 'Privacy Policy']
 const socialLinks = [
-  { name: 'Twitter', href: '#' },
-  { name: 'LinkedIn', href: '#' },
-  { name: 'Instagram', href: '#' },
+  { name: 'Twitter', href: 'https://x.com/srifixstudios?s=11' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/company/srifix_studios/posts/?viewAsMember=true' },
+  { name: 'Instagram', href: 'https://www.instagram.com/srifix__studios?lqvp=MTIzdXJwcHp4d2o5Ng==' },
   { name: 'WhatsApp', href: 'https://wa.me/919625038790' },
-  { name: 'Facebook', href: '#' },
+  { name: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61593184967899' },
 ]
 const STUDIO_EMAIL = import.meta.env.VITE_ADMIN_EMAIL || 'info@srifix.srifixstudios.com'
 

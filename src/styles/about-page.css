@@ -1306,13 +1306,33 @@
 
 @media (max-width: 768px) {
   .approach-3d__stage-viewport {
-    aspect-ratio: auto;
-    min-height: 380px;
-    overflow-x: auto;
+    aspect-ratio: 1249 / 520;
+    min-height: 0;
+    overflow: hidden;
+    padding: 12px 6px;
   }
   .approach-3d__stage-canvas {
-    min-width: 620px;
-    height: 300px;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .approach-3d__node {
+    width: 21%;
+    height: 22%;
+    font-size: clamp(8.5px, 2.3vw, 12px);
+    gap: 3px;
+    padding: 0 4px;
+  }
+  .approach-3d__node-badge {
+    width: 15px;
+    height: 15px;
+    font-size: 8px;
+    flex-shrink: 0;
+  }
+  .approach-3d__stage-hint {
+    font-size: 10px;
+    padding: 6px 10px;
+    text-align: center;
   }
   .approach-3d__card-header {
     flex-direction: column;
@@ -2388,6 +2408,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
   display: block;
   transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -2754,13 +2775,49 @@
 }
 
 /* ── Responsive adjustments ──────────────────────────────── */
+@media (max-width: 768px) {
+  .about-hero {
+    min-height: auto;
+    padding: 128px 20px 64px;
+  }
+
+  .about-hero__bg {
+    min-width: 100%;
+    height: 100%;
+  }
+
+  .about-mission__card,
+  .about-mission__content {
+    min-height: auto;
+  }
+
+  .about-mission__mid {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+    margin: 28px 0;
+  }
+
+  .about-mission__bottom,
+  .about-mission__statement--right {
+    text-align: left;
+    margin-left: 0;
+  }
+}
+
 @media (max-width: 640px) {
   .about-hero__headline,
   .about-hero__subheadline { font-size: clamp(28px, 9vw, 48px); }
   .about-hero__ctas { flex-direction: column; align-items: stretch; }
   .about-how__step-label { font-size: clamp(26px, 8vw, 48px); }
+  .about-how__step-header { flex-wrap: wrap; gap: 10px; }
   .about-approach__nodes { flex-wrap: wrap; justify-content: center; }
   .about-approach__node { margin-bottom: 0; align-self: auto !important; }
+  .about-service-card { min-height: 380px; }
+  .about-team__card { min-height: 460px; }
+  .about-team__curtain-img { object-position: center 18%; }
+  .about-service-card__footer { flex-wrap: wrap; gap: 10px; }
+  .about-values__stage { min-height: 340px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

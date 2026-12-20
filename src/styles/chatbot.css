@@ -169,10 +169,10 @@
   position: absolute;
   bottom: 74px;
   right: 0;
-  width: 380px;
+  width: clamp(320px, 90vw, 380px);
   max-width: calc(100vw - 32px);
-  height: 570px;
-  max-height: calc(100vh - 120px);
+  height: min(570px, calc(100vh - 120px));
+  height: min(570px, calc(100dvh - 120px));
   background: rgba(9, 12, 18, 0.88);
   backdrop-filter: blur(28px);
   -webkit-backdrop-filter: blur(28px);
@@ -201,6 +201,7 @@
 }
 
 .srifix-chat-header {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -304,6 +305,7 @@
 }
 
 .srifix-chat-whatsapp-banner {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -395,8 +397,12 @@
 }
 
 .srifix-chat-body {
-  flex: 1;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  touch-action: pan-y;
+  -webkit-overflow-scrolling: touch;
   padding: 18px 16px;
   display: flex;
   flex-direction: column;

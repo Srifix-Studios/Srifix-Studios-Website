@@ -449,17 +449,22 @@
 
 @media (max-width: 900px) {
   .hw4 {
+    height: auto;
+    max-height: none;
     min-height: 100vh;
-    padding: 100px 20px 60px;
+    padding: 96px 20px 72px;
     align-items: flex-start;
+    overflow: visible;
   }
 
   .hw4-stage {
     height: auto;
+    max-height: none;
     min-height: auto;
     display: flex;
     flex-direction: column;
     align-items: center;
+    overflow: visible;
   }
 
   .hw4-watermark-title {
@@ -468,7 +473,7 @@
     left: auto;
     transform: none;
     font-size: clamp(32px, 8.5vw, 46px);
-    margin-bottom: 24px;
+    margin-bottom: 12px;
     white-space: normal;
     text-align: center;
   }
@@ -476,9 +481,10 @@
   .hw4-lamp-anchor {
     position: relative;
     top: auto;
-    left: 50%;
-    translate: -50% 0;
-    margin-bottom: 30px;
+    left: auto;
+    translate: none;
+    height: 360px;
+    margin-bottom: 16px;
   }
 
   .hw4-beam-polygon {
@@ -506,7 +512,7 @@
     grid-template-columns: repeat(2, 1fr);
     gap: 16px;
     pointer-events: auto;
-    margin-top: 20px;
+    margin-top: 8px;
   }
 
   .hw4-card {

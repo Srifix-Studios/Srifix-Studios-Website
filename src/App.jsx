@@ -16,6 +16,9 @@ import ChatBot from './components/ChatBot/ChatBot'
 import GetStartedPage from './components/GetStarted/GetStartedPage'
 import ServicesPage from './components/Services/ServicesPage'
 import AboutPage from './components/AboutPage'
+import WorkPage from './components/Work/WorkPage'
+import BlogPage from './components/Blog/BlogPage'
+import CareersPage from './components/Careers/CareersPage'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Preloader from './components/Preloader'
 
@@ -27,6 +30,9 @@ function getPageFromLocation() {
   if (path === '/get-started' || hash === '#get-started') return 'get-started'
   if (path === '/services' || hash === '#services') return 'services'
   if (path === '/about' || hash === '#about') return 'about'
+  if (path === '/work' || hash === '#work') return 'work'
+  if (path === '/blog' || hash === '#blog') return 'blog'
+  if (path === '/careers' || hash === '#careers') return 'careers'
   return 'home'
 }
 
@@ -62,6 +68,27 @@ export default function App() {
     ) {
       page = 'about'
       path = '/about'
+    } else if (
+      destination === '/work' ||
+      destination === 'work' ||
+      destination === '#work'
+    ) {
+      page = 'work'
+      path = '/work'
+    } else if (
+      destination === '/blog' ||
+      destination === 'blog' ||
+      destination === '#blog'
+    ) {
+      page = 'blog'
+      path = '/blog'
+    } else if (
+      destination === '/careers' ||
+      destination === 'careers' ||
+      destination === '#careers'
+    ) {
+      page = 'careers'
+      path = '/careers'
     } else {
       page = 'home'
       anchor = targetAnchor || (destination.startsWith('#') ? destination : '')
@@ -133,7 +160,7 @@ export default function App() {
     <>
       <Preloader />
       <MouseTrail />
-      <ChatBot />
+      <ChatBot onNavigate={(target, anchor) => navigateTo(target, anchor)} />
 
       {currentPage === 'get-started' ? (
         <GetStartedPage
@@ -147,6 +174,21 @@ export default function App() {
         />
       ) : currentPage === 'about' ? (
         <AboutPage
+          onNavigate={(target, anchor) => navigateTo(target, anchor)}
+          onOpenContact={() => handleOpenGetStarted()}
+        />
+      ) : currentPage === 'work' ? (
+        <WorkPage
+          onNavigate={(target, anchor) => navigateTo(target, anchor)}
+          onOpenContact={(srv) => handleOpenGetStarted(srv)}
+        />
+      ) : currentPage === 'blog' ? (
+        <BlogPage
+          onNavigate={(target, anchor) => navigateTo(target, anchor)}
+          onOpenContact={() => handleOpenGetStarted()}
+        />
+      ) : currentPage === 'careers' ? (
+        <CareersPage
           onNavigate={(target, anchor) => navigateTo(target, anchor)}
           onOpenContact={() => handleOpenGetStarted()}
         />
