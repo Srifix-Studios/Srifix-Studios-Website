@@ -21,17 +21,27 @@ const OPEN_ROLES = [
     id: 'frontend-web-developer',
     department: 'engineering',
     deptLabel: 'ENGINEERING & WEB',
-    type: 'Full-Time • Remote / Hybrid',
+    type: 'Internship • Remote',
     title: 'Frontend Web Developer',
     summary:
       'Build responsive, sub-second React/Next.js web applications, interactive GSAP animations, and clean component architectures.',
     skills: ['React / Next.js', 'GSAP & CSS', 'Responsive UI', 'Performance'],
   },
   {
+    id: 'backend-developer',
+    department: 'engineering',
+    deptLabel: 'ENGINEERING & BACKEND',
+    type: 'Internship • Remote',
+    title: 'Backend Developer',
+    summary:
+      'Develop scalable APIs, database schemas, authentication flows, and automated server workflows supporting web & AI products.',
+    skills: ['Node.js / Python', 'REST & GraphQL', 'Databases', 'API Security'],
+  },
+  {
     id: 'ui-ux-brand-designer',
     department: 'design',
     deptLabel: 'DESIGN & BRAND',
-    type: 'Full-Time • Remote / Hybrid',
+    type: 'Internship • Remote',
     title: 'UI/UX & Brand Designer',
     summary:
       'Craft cohesive brand identity systems, high-converting web layouts, and scalable Figma design token libraries.',
@@ -41,17 +51,27 @@ const OPEN_ROLES = [
     id: 'motion-3d-artist',
     department: 'design',
     deptLabel: 'VISUAL ARTS & 3D',
-    type: 'Full-Time / Contract • Remote',
+    type: 'Internship • Remote',
     title: '3D & Motion Graphics Artist',
     summary:
       'Create cinematic 3D product visuals, interactive Spline/Blender assets, and scroll-driven motion sequences.',
     skills: ['Blender / Spline', 'After Effects', '3D Lighting', 'Ad Creative'],
   },
   {
+    id: 'social-media-manager',
+    department: 'growth',
+    deptLabel: 'SOCIAL & CONTENT',
+    type: 'Internship • Remote',
+    title: 'Social Media Manager',
+    summary:
+      'Plan content calendars, manage Instagram, LinkedIn, Facebook & X channels, and coordinate Reels & carousel storytelling.',
+    skills: ['Content Strategy', 'Instagram & LinkedIn', 'Reels & Hooks', 'Community'],
+  },
+  {
     id: 'performance-marketer',
     department: 'growth',
     deptLabel: 'DIGITAL STRATEGY',
-    type: 'Full-Time • Remote / Hybrid',
+    type: 'Internship • Remote',
     title: 'Performance Marketing Specialist',
     summary:
       'Manage Meta & Google Ads campaigns, analyze conversion funnels, and scale client ROAS with data-backed creative testing.',
@@ -61,7 +81,7 @@ const OPEN_ROLES = [
     id: 'hr-talent-coordinator',
     department: 'hr',
     deptLabel: 'PEOPLE & CULTURE',
-    type: 'Full-Time • Hybrid',
+    type: 'Internship • Remote',
     title: 'HR & Talent Acquisition Coordinator',
     summary:
       'Partner with studio leadership on hiring pipelines, candidate screening, onboarding, and team culture initiatives.',
@@ -203,14 +223,14 @@ export default function CareersPage({ onNavigate, onOpenContact }) {
       <section className="sp-hero">
         <div className="sp-hero-glow" aria-hidden="true" />
         <div className="sp-hero-inner">
-          <span className="sp-eyebrow">Careers at Srifix Studios</span>
+          <span className="sp-eyebrow">100% Remote • Internship Openings</span>
           <h1 className="sp-hero-title">
             Build Bold Digital Craft{' '}
             <span className="sp-accent-orange">With Us.</span>
           </h1>
           <p className="sp-hero-sub">
-            We’re a tight-knit team of designers, engineers, 3D artists, and growth strategists.
-            Explore open roles below and send your resume straight to our HR team.
+            All open roles are 100% remote and internship-based. Explore our engineering, design,
+            social media, and HR openings below and send your resume straight to our HR team.
           </p>
         </div>
       </section>

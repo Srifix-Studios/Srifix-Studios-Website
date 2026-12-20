@@ -209,6 +209,15 @@ const TEAM_MEMBERS = [
     avatar: '/figma/about/team-shrutikirti.jpg',
     tags: ['Human Resources', 'Talent & Hiring', 'Team Culture'],
   },
+  {
+    num: '05',
+    name: 'Aman Singh',
+    role: 'Web Development',
+    dept: 'ENGINEERING & WEB',
+    bio: 'Developing modern full-stack web applications, responsive layouts, and reliable backend integrations.',
+    avatar: '/figma/about/team-webdev.jpg',
+    tags: ['Web Development', 'Full-Stack', 'Clean Code'],
+  },
 ]
 
 // ─── Culture Highlights ───────────────────────────────────────
