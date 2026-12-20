@@ -321,4 +321,11 @@
   .mini-info-item::after {
     display: none !important;
   }
+
+  .hero-v5-viewport {
+    height: auto;
+    min-height: 100svh;
+    max-height: none;
+    padding: 96px 0 48px;
+  }
 }

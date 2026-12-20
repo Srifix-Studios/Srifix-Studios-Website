@@ -164,6 +164,41 @@ export default function HowWeWorkLamp() {
           return
         }
 
+        if (!isDesktop) {
+          gsap.set('.hw4-bulb-glow', { opacity: 0 })
+          gsap.set('.hw4-beam-group', { opacity: 0 })
+          gsap.set('.hw4-spotlight-bloom', { opacity: 0 })
+          gsap.set('.hw4-watermark-title', { opacity: 0 })
+          gsap.set('.hw4-card', { opacity: 0, y: 18 })
+
+          const mobileTl = gsap.timeline({
+            scrollTrigger: {
+              trigger: section,
+              start: 'top 78%',
+              once: true,
+              onEnter: () => {
+                setLit(true)
+                setPulled(true)
+              },
+            },
+          })
+
+          mobileTl
+            .to(cord, { '--pull': '32px', duration: 0.18, ease: 'power1.inOut' }, 0)
+            .to(cord, { '--pull': '0px', duration: 0.25, ease: 'elastic.out(1.2, 0.4)' }, 0.18)
+            .to('.hw4-bulb-glow', { opacity: 1, duration: 0.3 }, 0.15)
+            .to('.hw4-beam-group', { opacity: 0.82, duration: 0.35 }, 0.15)
+            .to('.hw4-spotlight-bloom', { opacity: 1, duration: 0.35 }, 0.15)
+            .to('.hw4-watermark-title', { opacity: 0.25, duration: 0.35 }, 0.15)
+            .to(
+              '.hw4-card',
+              { opacity: 1, y: 0, duration: 0.45, stagger: 0.1, ease: 'power2.out' },
+              0.2
+            )
+
+          return
+        }
+
         gsap.set('.hw4-bulb-glow', { opacity: 0 })
         gsap.set('.hw4-beam-group', { opacity: 0 })
         gsap.set('.hw4-spotlight-bloom', { opacity: 0 })

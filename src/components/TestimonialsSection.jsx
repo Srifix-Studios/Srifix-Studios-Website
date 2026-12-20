@@ -183,85 +183,26 @@ export default function TestimonialsSection() {
     }, sectionRef)
 
     mm.add('(max-width: 860px)', () => {
-      gsap.set(card1, { x: 0, y: 0, scale: 1, autoAlpha: 1, zIndex: 10, pointerEvents: 'auto' })
-      gsap.set(card2, { x: 0, y: 25, scale: 0.85, autoAlpha: 0, zIndex: 5, pointerEvents: 'none' })
-      gsap.set(card3, { x: 0, y: 25, scale: 0.85, autoAlpha: 0, zIndex: 3, pointerEvents: 'none' })
-
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: '+=150%',
-          pin: true,
-          scrub: 0.25,
-          invalidateOnRefresh: true,
-        },
+      const cards = [card1, card2, card3]
+      gsap.set(cards, {
+        clearProps: 'x,y,scale,zIndex',
+        autoAlpha: 0,
+        y: 22,
+        pointerEvents: 'auto',
       })
 
-      tl.to({}, { duration: 0.5 })
-
-      tl.to(
-        card1,
-        {
-          scale: 1.35,
-          autoAlpha: 0,
-          duration: 0.45,
-          ease: 'power2.in',
+      gsap.to(cards, {
+        autoAlpha: 1,
+        y: 0,
+        duration: 0.55,
+        stagger: 0.14,
+        ease: 'power2.out',
+        scrollTrigger: {
+          trigger: section,
+          start: 'top 78%',
+          once: true,
         },
-        'mStep1'
-      )
-        .set(card1, { pointerEvents: 'none', zIndex: 1 }, 'mStep1+=0.4')
-        .set(card2, { pointerEvents: 'auto', zIndex: 10 }, 'mStep1+=0.4')
-        .fromTo(
-          card2,
-          { x: 0, y: 25, scale: 0.85, autoAlpha: 0 },
-          {
-            x: 0,
-            y: 0,
-            scale: 1,
-            autoAlpha: 1,
-            duration: 0.65,
-            ease: 'power2.out',
-          },
-          'mStep1+=0.4'
-        )
-
-        .to({}, { duration: 0.8 })
-
-        .to(
-          card2,
-          {
-            scale: 1.35,
-            autoAlpha: 0,
-            duration: 0.45,
-            ease: 'power2.in',
-          },
-          'mStep2'
-        )
-        .set(card2, { pointerEvents: 'none', zIndex: 1 }, 'mStep2+=0.4')
-        .set(card3, { pointerEvents: 'auto', zIndex: 12 }, 'mStep2+=0.4')
-        .fromTo(
-          card3,
-          { x: 0, y: 25, scale: 0.85, autoAlpha: 0 },
-          {
-            x: 0,
-            y: 0,
-            scale: 1,
-            autoAlpha: 1,
-            duration: 0.65,
-            ease: 'power2.out',
-          },
-          'mStep2+=0.4'
-        )
-
-        .to({}, { duration: 0.5 })
-
-        .to(card3, {
-          scale: 1.35,
-          autoAlpha: 0,
-          duration: 0.45,
-          ease: 'power2.in',
-        })
+      })
     }, sectionRef)
 
     return () => mm.revert()

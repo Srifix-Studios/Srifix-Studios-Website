@@ -5,9 +5,9 @@ import '../../styles/navbar.css'
 const NAV_ITEMS = [
   { name: 'Home', href: '/', id: 'home' },
   { name: 'Services', href: '/services', id: 'services' },
-  { name: 'Work', href: '#how-we-work', id: 'work' },
-  { name: 'Blog', href: '#blog', id: 'blog' },
-  { name: 'Careers', href: '#careers', id: 'careers' },
+  { name: 'Work', href: '/work', id: 'work' },
+  { name: 'Blog', href: '/blog', id: 'blog' },
+  { name: 'Careers', href: '/careers', id: 'careers' },
   { name: 'Contact', href: '/get-started', id: 'contact' },
   { name: 'About', href: '/about', id: 'about' },
 ]
@@ -59,6 +59,21 @@ export default function Navbar({
       return
     }
 
+    if (link.href === '/work' || link.href === '#work') {
+      if (onNavigate) onNavigate('/work')
+      return
+    }
+
+    if (link.href === '/blog' || link.href === '#blog') {
+      if (onNavigate) onNavigate('/blog')
+      return
+    }
+
+    if (link.href === '/careers' || link.href === '#careers') {
+      if (onNavigate) onNavigate('/careers')
+      return
+    }
+
     if (link.href === '/about' || link.href === '#about') {
       if (onNavigate) onNavigate('/about')
       return
@@ -101,6 +116,9 @@ export default function Navbar({
   const isLinkActive = (link) => {
     if (activePage === 'home') return link.id === 'home'
     if (activePage === 'services') return link.id === 'services'
+    if (activePage === 'work') return link.id === 'work'
+    if (activePage === 'blog') return link.id === 'blog'
+    if (activePage === 'careers') return link.id === 'careers'
     if (activePage === 'get-started') return link.id === 'contact'
     if (activePage === 'about') return link.id === 'about'
     return false
