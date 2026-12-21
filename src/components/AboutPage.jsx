@@ -218,6 +218,24 @@ const TEAM_MEMBERS = [
     avatar: '/figma/about/team-webdev.jpg',
     tags: ['Web Development', 'Full-Stack', 'Clean Code'],
   },
+  {
+    num: '06',
+    name: 'Siddharth Parjane',
+    role: 'Web Developer',
+    dept: 'ENGINEERING & WEB',
+    bio: 'Engineering responsive frontend interfaces, interactive web components, and scalable full-stack features.',
+    avatar: '/figma/about/team-siddharth.jpg',
+    tags: ['Web Development', 'React & JS', 'Responsive UI'],
+  },
+  {
+    num: '07',
+    name: 'Ruksar',
+    role: 'Human Resources',
+    dept: 'PEOPLE & CULTURE',
+    bio: 'Supporting talent coordination, candidate outreach, and smooth onboarding across studio teams.',
+    avatar: '/figma/about/team-ruksar.jpg',
+    tags: ['Human Resources', 'Talent Coordination', 'Onboarding'],
+  },
 ]
 
 // ─── Culture Highlights ───────────────────────────────────────
@@ -888,9 +906,47 @@ export default function AboutPage({ onNavigate, onOpenContact }) {
           and support teams working together across different domains.
         </p>
 
-        {/* Studio Leadership & Core Specialist Roster with Slide-Up Portrait Curtain */}
-        <div className="about-team__grid">
-          {TEAM_MEMBERS.map((member) => (
+        {/* Bento Grid: 2x2 Featured Founder + 6 Specialist Cards */}
+        <div className="about-team__bento">
+          {TEAM_MEMBERS[0] && (
+            <div
+              className="about-team__card about-team__founder-tile"
+              aria-label={`${TEAM_MEMBERS[0].name}, ${TEAM_MEMBERS[0].role}`}
+            >
+              <div className="about-team__founder-glow" aria-hidden="true" />
+              <div className="about-team__founder-tile-media">
+                <img
+                  src={TEAM_MEMBERS[0].avatar}
+                  alt={TEAM_MEMBERS[0].name}
+                  className="about-team__founder-img"
+                />
+                <span className="about-team__founder-badge">✦ FOUNDER &amp; DIRECTOR</span>
+              </div>
+
+              <div className="about-team__founder-tile-body">
+                <div className="about-team__top" style={{ marginBottom: 10 }}>
+                  <span className="about-team__founder-dept">{TEAM_MEMBERS[0].dept}</span>
+                  <span className="about-team__num">{TEAM_MEMBERS[0].num}</span>
+                </div>
+                <h3 className="about-team__founder-name">{TEAM_MEMBERS[0].name}</h3>
+                <p className="about-team__founder-role" style={{ marginBottom: 10 }}>
+                  {TEAM_MEMBERS[0].role}
+                </p>
+                <p className="about-team__founder-bio" style={{ marginBottom: 16 }}>
+                  {TEAM_MEMBERS[0].bio}
+                </p>
+                <div className="about-team__tags">
+                  {TEAM_MEMBERS[0].tags.map((tag) => (
+                    <span key={tag} className="about-team__tag about-team__tag--founder">
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
+          {TEAM_MEMBERS.slice(1).map((member) => (
             <TeamMemberCard key={member.name} member={member} />
           ))}
         </div>
